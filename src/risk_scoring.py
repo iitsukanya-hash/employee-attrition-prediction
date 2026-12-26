@@ -35,19 +35,25 @@ risk_report=pd.DataFrame({
 risk_report['Risk_Percentage']=(
     risk_report['Risk_Percentage'].round(2)
 )
+risk_report['Department'] = df['Department'].values
 ## department wise risk analysis
-risk_report['Department']=df['Department'].values
-department_risk=(
+department_risk = (
     risk_report.groupby('Department')
     .agg(
-        Total_Employees=('Employee_ID','count'),
-        Average_Risk=('Risk_Percentage','mean'),
-        High_Risk_Employees=(
-            'Risk_Category',
-            lambda x:(x=='High').sum()
-        )
+        Total_Employees=('Employee_ID', 'count'),
+        Average_Risk=('Risk_Percentage', 'mean'),
+        Low_Risk_Employees=('Risk_Category',
+                            lambda x: (x == 'Low').sum()),
+        Medium_Risk_Employees=('Risk_Category',
+                               lambda x: (x == 'Medium').sum()),
+        High_Risk_Employees=('Risk_Category',
+                             lambda x: (x == 'High').sum())
     )
     .reset_index()
+)
+
+department_risk['Average_Risk'] = (
+    department_risk['Average_Risk'].round(2)
 )
 ## save reports
 risk_report.to_csv(

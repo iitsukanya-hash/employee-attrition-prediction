@@ -128,6 +128,7 @@ risk_report['Risk_Category']=np.where(
     )
 )
 risk_report['Department']=df['Department'].values
+risk_report['JobRole']=df['JobRole'].values
 
 st.sidebar.title('Employee Intelligence')
 st.sidebar.caption('HR Analytics Platform')
@@ -368,7 +369,7 @@ elif page == "Employees":
     risk_report['Employee_ID']
 )
     employee=risk_report[risk_report['Employee_ID']==employee_id].iloc[0]
-    col1,col2,col3=st.columns(3)
+    col1,col2,col3,col4=st.columns(4)
     col1.metric(
     'Employee Risk',
     f"{employee['Risk_Percentage']:.2f}%"
@@ -378,6 +379,10 @@ elif page == "Employees":
 )
     col3.metric(
     'Department',employee['Department']
+)
+    col4.metric(
+        'Job Role',
+        employee['JobRole']
 )
     st.divider()
 
@@ -407,6 +412,14 @@ elif page == "Risk Analysis":
         "Select Department",
         departments
     )
+    # job filter 
+    job_roles=['All Roles']+sorted(
+        risk_report['JobRole'].dropna().unique().tolist()
+    )
+    selected_role=st.selectbox(
+        'Select Job Role',
+        job_roles
+    )
 
     # Risk category filter
     selected_risk_categories = st.multiselect(
@@ -414,6 +427,15 @@ elif page == "Risk Analysis":
         ["Low", "Medium", "High"],
         default=["Low", "Medium", "High"]
     )
+    ## Risk threshold slider
+    risk_threshold=st.slider(
+        'Minimum Risk Threshold (%)',
+        min_value=0,
+        max_value=100,
+        value=30,
+        step=5
+    )
+    
 
     # Filter data
     filtered_risk = risk_report.copy()
@@ -422,12 +444,16 @@ elif page == "Risk Analysis":
         filtered_risk = filtered_risk[
             filtered_risk['Department'] == selected_department
         ]
-
+    if selected_role!='All Roles':
+        filtered_risk=filtered_risk[
+           filtered_risk['JobRole']==selected_role
+        ]
     filtered_risk = filtered_risk[
         filtered_risk['Risk_Category'].isin(
             selected_risk_categories
         )
     ]
+    filtered_risk=filtered_risk[filtered_risk['Risk_Percentage']>=risk_threshold]
 
     st.divider()
 
@@ -489,6 +515,15 @@ elif page == "Risk Analysis":
     st.bar_chart(department_risk)
 
     st.divider()
+    #3 job role wise average risk
+    st.subheader('Job Role-Wise Average Risk')
+    role_risk=(
+        filtered_risk
+        .groupby('JobRole')['Risk_Percentage']
+        .mean()
+        .sort_values(ascending=False)
+    )
+    st.bar_chart(role_risk)
 
     # Employee risk details
     st.subheader("Employee Risk Details")

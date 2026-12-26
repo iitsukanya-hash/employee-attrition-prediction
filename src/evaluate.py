@@ -35,7 +35,7 @@ roc_Auc=roc_auc_score(y_test,y_prob)
 plt.figure(figsize=(6,5))
 plt.plot(fpr,
          tpr,
-         label=f'SVM (AUC={roc_Auc:3f})')
+        label=f'Best Model (AUC={roc_Auc:.3f})')
 plt.plot([0,1],[0,1],linestyle='--',label='Random Classifier')
 plt.xlabel('False Positive Rate')
 plt.ylabel('True Positive Rate')
