@@ -140,7 +140,7 @@ page=st.sidebar.radio(
         'New Employee',
         'Risk Analysis',
         'SHAP Explainability',
-        'Wht-if Simulator'
+        'What-if Simulator'
     ]
 )
 if page=='Dashboard':
@@ -955,9 +955,9 @@ elif page == "SHAP Explainability":
 
 
 
-elif page == "Wht-if Simulator":
+elif page == "What-if Simulator":
 
-    st.title("Wht-if Risk Simulator")
+    st.title("What-if Risk Simulator")
 
     st.write(
         "Explore how hypothetical changes in employee "

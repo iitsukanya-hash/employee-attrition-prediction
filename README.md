@@ -39,7 +39,7 @@ employee_attrition_prediction/
 │   └── processed/
 │
 ├── models/
-│   └── best_attrition_model.pkl
+│   └── best_attrition_model.joblib
 │
 ├── notebooks/
 │   ├── EDA.ipynb
@@ -50,7 +50,7 @@ employee_attrition_prediction/
 │   ├── preprocessing.py
 │   ├── feature_engineering.py
 │   ├── feature_selection.py
-│   ├── rfecv_selection.py
+│   ├── rfcev_selection.py
 │   ├── feature_ablation.py
 │   ├── evaluate.py
 │   ├── explainability.py
@@ -61,8 +61,6 @@ employee_attrition_prediction/
 ├── requirements.txt
 └── README.md
 ```
-
-*Note: The project structure above reflects the current working structure. Include `requirements.txt` and any additional files before pushing the final repository.*
 
 ## Machine Learning Workflow
 
@@ -122,8 +120,8 @@ Modify selected employee attributes and observe how the predicted risk changes.
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd employee_attrition_prediction
+git clone https://github.com/iitsukanya-hash/employee-attrition-prediction.git
+cd employee-attrition-prediction
 ```
 
 ### 2. Create a virtual environment
