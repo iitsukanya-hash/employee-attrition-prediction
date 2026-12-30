@@ -84,17 +84,31 @@ y_prob_oof=cross_val_predict(
     method='predict_proba'
 )[:,1]
 thresholds=np.arange(0.1,0.9,0.01)
+target_recall=0.75
 f1_scores=[]
+recall_scores=[]
 for threshold in thresholds:
     y_pred_oof1=(y_prob_oof>=threshold).astype(int)
     score=f1_score(y_train,y_pred_oof1)
     f1_scores.append(score)
-best_threshold=thresholds[np.argmax(f1_scores)]
+    recall_scores.append(recall_score(y_train,y_pred_oof1))
+## best F1 threshold, kept for comparison
+f1_threshold=thresholds[np.argmax(f1_scores)]
+## final threshold: highest one that reaches the target recall on training predictions
+best_threshold=thresholds[np.array(recall_scores)>=target_recall].max()
 y_prob_tune=best_model.predict_proba(X_test)[:,1]
 y_pred_tune=(y_prob_tune>=best_threshold).astype(int)
-print("\n========== TUNED RESULTS (OOF Threshold) ==========")
-print('best thresholds:',best_threshold)
-print('best f1 score:',max(f1_scores))
+y_pred_f1=(y_prob_tune>=f1_threshold).astype(int)
+print("\n========== BEST F1 THRESHOLD (Comparison) ==========")
+print('threshold:',round(f1_threshold,2))
+print('Accuracy:',accuracy_score(y_test,y_pred_f1))
+print('precision:',precision_score(y_test,y_pred_f1))
+print('Recall:',recall_score(y_test,y_pred_f1))
+print('F1 score:',f1_score(y_test,y_pred_f1))
+print(confusion_matrix(y_test,y_pred_f1))
+print("\n========== TUNED RESULTS (Target Recall, OOF Threshold) ==========")
+print('target recall:',target_recall)
+print('selected threshold:',round(best_threshold,2))
 # evaluation metrics
 print('Accuracy:',accuracy_score(y_test,y_pred_tune))
 print('precision:',precision_score(y_test,y_pred_tune))
